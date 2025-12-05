@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bin to Bank - Admin Dashboard</title>
+    <!-- Chart.js for Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Link to External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class='bx bxs-bank'></i>
+            <span>Bin to Bank</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active"><i class='bx bx-home'></i>Dashboard</a></li>
+            <li><a href="#"><i class='bx bx-user'></i>Users</a></li>
+            <li><a href="#"><i class='bx bx-map'></i>Bins</a></li>
+            <li><a href="#"><i class='bx bx-qr-scan'></i>Transactions</a></li>
+            <li><a href="#"><i class='bx bx-bar-chart'></i>Analytics</a></li>
+            <li><a href="#"><i class='bx bx-cog'></i>Settings</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h1>Dashboard</h1>
+            <div class="search-bar">
+                <i class='bx bx-search'></i>
+                <input type="text" placeholder="Search...">
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-container">
+            <div class="kpi-card">
+                <div class="icon">
+                    <i class='bx bx-user'></i>
+                </div>
+                <h3>TOTAL USERS</h3>
+                <div class="value">12,458</div>
+                <div class="trend up">
+                    <i class='bx bx-up-arrow'></i>
+                    <span>12.5% from last month</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="icon">
+                    <i class='bx bx-map'></i>
+                </div>
+                <h3>BINS DEPLOYED</h3>
+                <div class="value">347</div>
+                <div class="trend up">
+                    <i class='bx bx-up-arrow'></i>
+                    <span>8.2% from last month</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="icon">
+                    <i class='bx bx-trash'></i>
+                </div>
+                <h3>WASTE COLLECTED</h3>
+                <div class="value">8.7T</div>
+                <div class="trend up">
+                    <i class='bx bx-up-arrow'></i>
+                    <span>15.3% from last month</span>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="icon">
+                    <i class='bx bx-cloud'></i>
+                </div>
+                <h3>CO2 SAVED</h3>
+                <div class="value">42T</div>
+                <div class="trend up">
+                    <i class='bx bx-up-arrow'></i>
+                    <span>18.7% from last month</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-row">
+            <div class="chart-container">
+                <h2><i class='bx bx-line-chart'></i> User Growth & Engagement</h2>
+                <div class="chart-box">
+                    <canvas id="userGrowthChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h2><i class='bx bx-pie-chart'></i> Waste Type Distribution</h2>
+                <div class="chart-box">
+                    <canvas id="wasteTypeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions Table -->
+        <div class="table-container">
+            <h2><i class='bx bx-history'></i> Recent Disposal Transactions</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Bin ID</th>
+                        <th>Waste Type</th>
+                        <th>Points</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rahul Sharma</td>
+                        <td>BIN_MG_001</td>
+                        <td>Plastic</td>
+                        <td>15</td>
+                        <td>2025-04-10 14:32</td>
+                        <td><span class="status verified">Verified</span></td>
+                    </tr>
+                    <tr>
+                        <td>Priya Patel</td>
+                        <td>BIN_KR_045</td>
+                        <td>Paper</td>
+                        <td>10</td>
+                        <td>2025-04-10 13:15</td>
+                        <td><span class="status verified">Verified</span></td>
+                    </tr>
+                    <tr>
+                        <td>Amit Kumar</td>
+                        <td>BIN_CV_112</td>
+                        <td>Metal</td>
+                        <td>20</td>
+                        <td>2025-04-10 12:48</td>
+                        <td><span class="status verified">Verified</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ananya Iyer</td>
+                        <td>BIN_EW_078</td>
+                        <td>Organic</td>
+                        <td>8</td>
+                        <td>2025-04-10 11:22</td>
+                        <td><span class="status pending">Pending AI</span></td>
+                    </tr>
+                    <tr>
+                        <td>Vikram Singh</td>
+                        <td>BIN_MG_001</td>
+                        <td>Plastic</td>
+                        <td>15</td>
+                        <td>2025-04-10 10:05</td>
+                        <td><span class="status verified">Verified</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Map Placeholder -->
+        <div class="map-container">
+            <div>
+                <i class='bx bx-map' style="font-size: 48px; margin-bottom: 10px;"></i>
+                <p>Interactive Bin Location Map (Integration with Google Maps API)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
